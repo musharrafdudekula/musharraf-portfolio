@@ -34,3 +34,4 @@ use the editor.
 - Page sections live in `src/components/site/` and are composed in `src/routes/index.tsx`. Why: one-page site, one route.
 - The hero renders one `HeroLayout` twice (campaign and build); build-only marks must be absolutely positioned and never change layout. Why: glyphs must register across the seam.
 - Colours, fonts and the hero/seam CSS are tokens and classes in `src/styles.css`; components use tokens, not raw colour utilities. Why: single source for the palette.
+- Images are real binary files in the repository; website screenshots live in `public/sites/` and use root-relative `/sites/...` paths, never `lovable-assets` or `.asset.json` pointers. Why: the Vercel deployment must remain independent of Lovable hosting.

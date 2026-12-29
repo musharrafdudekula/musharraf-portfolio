@@ -1,23 +1,20 @@
-import maec from "@/assets/website-maec-clean.webp.asset.json";
-import buckeye from "@/assets/website-buckeye.webp.asset.json";
-import storage from "@/assets/website-storage.webp.asset.json";
-import shopusa from "@/assets/website-shopusa.webp.asset.json";
-
-// Absolute asset URLs also work on the separately hosted Vercel site.
-const assetUrl = (path: string) => `https://musharraf-dudekula.lovable.app${path}`;
-
 type Website = {
   name: string;
   url: string;
   domain: string;
   text: string;
   built: string;
-  image?: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
 };
 
 const WEBSITES: Website[] = [
   {
     name: "IntoAEC",
+    image: "/sites/intoaec.webp",
+    imageWidth: 1353,
+    imageHeight: 896,
     url: "https://intoaec.ai/",
     domain: "intoaec.ai",
     text: "I run the marketing website for IntoAEC, all-in-one software for architects, engineers and construction companies. That covers landing pages, technical SEO, analytics, a custom mega menu, and a pricing calculator that switches currency by country.",
@@ -25,7 +22,9 @@ const WEBSITES: Website[] = [
   },
   {
     name: "MAEC",
-    image: assetUrl(maec.url),
+    image: "/sites/maec.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
     url: "https://maec.ai/",
     domain: "maec.ai",
     text: "IntoAEC's site for Mexico, in Mexican Spanish. I work on its pages, campaigns and analytics with the marketing team there.",
@@ -33,7 +32,9 @@ const WEBSITES: Website[] = [
   },
   {
     name: "Buckeye Property Cleanup",
-    image: assetUrl(buckeye.url),
+    image: "/sites/buckeye.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
     url: "https://buckeyepropertycleanup.com/",
     domain: "buckeyepropertycleanup.com",
     text: "A veteran-owned property services company in Ohio. I built and look after the site: page design, quote forms, service pages, and local SEO for every service they offer.",
@@ -41,6 +42,9 @@ const WEBSITES: Website[] = [
   },
   {
     name: "Lean Impeccable Technologies",
+    image: "/sites/lean-impeccable.webp",
+    imageWidth: 1338,
+    imageHeight: 896,
     url: "https://leanimpeccable.com/",
     domain: "leanimpeccable.com",
     text: "The company's own website, which I created while working there as a software engineer.",
@@ -48,7 +52,9 @@ const WEBSITES: Website[] = [
   },
   {
     name: "StorageDefender",
-    image: assetUrl(storage.url),
+    image: "/sites/storage-defender.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
     url: "https://storage-defender.com/",
     domain: "storage-defender.com",
     text: "A US company that makes smart monitoring for self storage units. I managed their website while at Lean Impeccable Technologies.",
@@ -56,7 +62,9 @@ const WEBSITES: Website[] = [
   },
   {
     name: "ShopUSA India",
-    image: assetUrl(shopusa.url),
+    image: "/sites/shopusa.webp",
+    imageWidth: 1200,
+    imageHeight: 750,
     url: "https://www.shopusa.com/in/",
     domain: "shopusa.com/in",
     text: "Ships orders from US online stores to customers in India. I worked on SEO, copy and front-end changes for the Indian site.",
@@ -65,11 +73,16 @@ const WEBSITES: Website[] = [
 ];
 
 function Screenshot({ site }: { site: Website }) {
-  if (!site.image) return null;
   return (
     <a href={site.url} target="_blank" rel="noreferrer" aria-hidden="true" tabIndex={-1}>
-      <img className="website-shot" src={site.image} width={1200} height={750}
-        alt={`${site.name} live homepage`} loading="lazy" />
+      <img
+        className="website-shot"
+        src={site.image}
+        width={site.imageWidth}
+        height={site.imageHeight}
+        alt={`${site.name} live homepage`}
+        loading="lazy"
+      />
     </a>
   );
 }
@@ -87,6 +100,9 @@ function Details({ site }: { site: Website }) {
 
 export function Websites() {
   const [featured, ...others] = WEBSITES;
+  const gridSites = others.slice(0, 4);
+  const shopusa = others[4];
+
   return (
     <section id="websites" className="wrap pt-28 md:pt-48" aria-labelledby="websites-title">
       <div className="grid-12 gap-y-8">
@@ -95,18 +111,24 @@ export function Websites() {
       </div>
       {featured && (
         <article className="grid-12 mt-14 gap-y-8 md:mt-20">
-          {featured.image && <div className="col-span-12 lg:col-span-8"><Screenshot site={featured} /></div>}
-          <div className={featured.image ? "col-span-12 self-end lg:col-span-4 lg:pl-4" : "col-span-12 border-t border-hairline pt-8 lg:col-span-8"}><Details site={featured} /></div>
+          <div className="col-span-12 lg:col-span-8"><Screenshot site={featured} /></div>
+          <div className="col-span-12 self-end lg:col-span-4 lg:pl-4"><Details site={featured} /></div>
         </article>
       )}
       <div className="website-grid mt-20 md:mt-28">
-        {others.map((site) => (
+        {gridSites.map((site) => (
           <article key={site.name} className="min-w-0 self-start">
             <Screenshot site={site} />
-            <div className={site.image ? "mt-8" : "border-t border-hairline pt-8"}><Details site={site} /></div>
+            <div className="mt-8"><Details site={site} /></div>
           </article>
         ))}
       </div>
+      {shopusa && (
+        <article className="grid-12 mt-20 gap-y-8 md:mt-28">
+          <div className="col-span-12 lg:col-span-7"><Screenshot site={shopusa} /></div>
+          <div className="col-span-12 self-end lg:col-span-5 lg:pl-4"><Details site={shopusa} /></div>
+        </article>
+      )}
     </section>
   );
 }
