@@ -1,29 +1,46 @@
-# Welcome to your Lovable project
+# Musharraf Dudekula, product marketing engineer
 
-This project was built with [Lovable](https://lovable.dev).
+A one-page personal portfolio for Musharraf Dudekula, a product marketing engineer in India who markets software and also builds it.
 
-## Build with Lovable
+## The seam
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The hero is one layout rendered twice and stacked in exactly the same place. The top copy is "the campaign" (marigold, solid type) and the copy underneath is "the build" (cobalt, outlined type, bounding boxes and live measurements read from the DOM). A single CSS variable, `--seam`, clips the top copy with `clip-path: inset()`, so dragging the handle reveals the spec behind the finished page.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+The same variable drives the width axis of the variable font, and the name is refitted to the container on every frame so it always spans the page without overflowing. The handle is a real slider: drag it, or use the arrow keys, Home and End.
 
-## Development
+## Sections
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Hero with the draggable seam
+- Work: Fluidica (pick an album cover and the whole band takes its colours) and Closet Stylist
+- Marketing work at Siara Tech Solutions on IntoAEC
+- Skills, split into marketing and engineering
+- Experience, education and certificates
+- Contact
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Tech stack
+
+- TanStack Start (React 19, TypeScript, Vite)
+- Tailwind CSS v4 with design tokens in `src/styles.css`
+- Fonts from Google Fonts: Anybody (variable width and weight), Instrument Sans, Martian Mono
+- No backend, no database, no tracking
+
+Most of the page lives in `src/components/site/`. The seam is in `Hero.tsx`.
+
+## Run it locally
+
+```bash
+bun install
+bun run dev
 ```
 
-## Built with
+Then open http://localhost:8080. To run the tests:
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```bash
+bunx vitest run
+```
+
+## Contact
+
+- Email: musharrafdudekula@gmail.com
+- LinkedIn: https://www.linkedin.com/in/musharraf-dudekula/
+- GitHub: https://github.com/musharrafdudekula

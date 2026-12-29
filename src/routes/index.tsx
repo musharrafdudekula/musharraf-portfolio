@@ -1,23 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Hero } from "@/components/site/Hero";
+import { Work } from "@/components/site/Work";
+import { CompanyWork, Contact, Experience, Skills } from "@/components/site/Sections";
+
+const TITLE = "Musharraf Dudekula, product marketing engineer";
+const DESCRIPTION =
+  "Musharraf Dudekula is a product marketing engineer in India who markets software and builds it: websites, campaigns, automation and two Android apps.";
+
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Musharraf Dudekula",
+  jobTitle: "Product Marketing Engineer",
+  email: "mailto:musharrafdudekula@gmail.com",
+  worksFor: { "@type": "Organization", name: "Siara Tech Solutions" },
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  knowsLanguage: ["English", "Telugu", "Hindi", "Tamil"],
+  sameAs: [
+    "https://www.linkedin.com/in/musharraf-dudekula/",
+    "https://github.com/musharrafdudekula",
+  ],
+};
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "profile" },
+      { property: "og:site_name", content: "Musharraf Dudekula" },
+      { property: "og:locale", content: "en_IN" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(PERSON) }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Hero />
+      <main id="main" tabIndex={-1} className="outline-hidden">
+        <Work />
+        <CompanyWork />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+    </>
   );
 }

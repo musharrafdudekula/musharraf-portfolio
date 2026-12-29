@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Page sections live in `src/components/site/` and are composed in `src/routes/index.tsx`. Why: one-page site, one route.
+- The hero renders one `HeroLayout` twice (campaign and build); build-only marks must be absolutely positioned and never change layout. Why: glyphs must register across the seam.
+- Colours, fonts and the hero/seam CSS are tokens and classes in `src/styles.css`; components use tokens, not raw colour utilities. Why: single source for the palette.
