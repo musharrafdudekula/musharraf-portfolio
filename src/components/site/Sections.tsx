@@ -46,7 +46,7 @@ const RESULTS = [
   },
   {
     figure: "12,838",
-    text: "visits from Google search recorded in Google Analytics, and 84% of them engaged with the site",
+    text: "visits from search engines recorded in Google Analytics, and 84% of them engaged with the site",
   },
   {
     figure: "802",
@@ -59,6 +59,44 @@ const RESULTS = [
   {
     figure: "9.6%",
     text: "click rate in Google's AI answers for MAEC's page on AI quantification",
+  },
+];
+
+const COMPARISONS = [
+  {
+    change: "Up 108%",
+    measure: "Visits from search engines",
+    dates: "1 January to 20 December",
+    previous: 6172,
+    current: 12838,
+  },
+  {
+    change: "6.7 times",
+    measure: "Appearances in Google Search",
+    dates: "16 August to 19 December",
+    previous: 49348,
+    current: 329441,
+  },
+  {
+    change: "Up 32%",
+    measure: "Clicks from Google Search",
+    dates: "16 August to 19 December",
+    previous: 1862,
+    current: 2464,
+  },
+  {
+    change: "4.8 times",
+    measure: "Clicks from Google Search in Malaysia",
+    dates: "16 August to 19 December",
+    previous: 81,
+    current: 391,
+  },
+  {
+    change: "Up 99%",
+    measure: "New visitors sent by ChatGPT",
+    dates: "1 January to 20 December",
+    previous: 144,
+    current: 286,
   },
 ];
 
@@ -111,9 +149,69 @@ export function CompanyWork() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-20 md:mt-28" aria-labelledby="comparison-title">
+          <div className="grid-12 gap-y-6">
+            <h4
+              id="comparison-title"
+              className="display col-span-12 text-[clamp(2.25rem,4.4vw,3.75rem)] lg:col-span-10"
+            >
+              Compared with 2025
+            </h4>
+            <p className="col-span-12 max-w-[34rem] lg:col-span-6">
+              The same dates in each year, for IntoAEC.
+            </p>
+          </div>
+          <ul className="mt-12 border-t border-hairline md:mt-16">
+            {COMPARISONS.map((row) => {
+              const maximum = Math.max(row.previous, row.current);
+              const previous = row.previous.toLocaleString("en-US");
+              const current = row.current.toLocaleString("en-US");
+
+              return (
+                <li key={row.measure} className="border-b border-hairline py-10 md:py-14">
+                  <span className="sr-only">
+                    {`${row.measure}: ${previous} in 2025, ${current} in 2026, ${row.change.toLowerCase()}`}
+                  </span>
+                  <div className="grid-12 gap-y-8" aria-hidden="true">
+                    <div className="col-span-12 md:col-span-5">
+                      <span className="display block text-[clamp(2.25rem,4.8vw,4.25rem)] tabular-nums text-ink">
+                        {row.change}
+                      </span>
+                      <p className="mt-4 max-w-[30rem]">
+                        {row.measure}, {row.dates}
+                      </p>
+                    </div>
+                    <div className="col-span-12 space-y-4 md:col-span-6 md:col-start-7 md:self-center">
+                      {[
+                        { year: "2025", value: row.previous, label: previous, color: "bg-marigold" },
+                        { year: "2026", value: row.current, label: current, color: "bg-cobalt" },
+                      ].map((bar) => (
+                        <div
+                          key={bar.year}
+                          className="grid grid-cols-[2.75rem_minmax(0,1fr)_5.5rem] items-center gap-x-3"
+                        >
+                          <span className="whitespace-nowrap">{bar.year}</span>
+                          <div className="min-w-0">
+                            <div
+                              className={`h-5 ${bar.color}`}
+                              style={{ width: `${(bar.value / maximum) * 100}%` }}
+                            />
+                          </div>
+                          <span className="whitespace-nowrap text-right tabular-nums">{bar.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
         <div className="grid-12">
           <p className="col-span-12 mt-6 max-w-[38rem] text-base md:col-span-6 md:col-start-7">
-            Google Search Console and Google Analytics, 1 January to 20 December 2026. Search Console figures are rounded where Google rounds them.
+            Google Search Console and Google Analytics. 2026 totals run from 1 January to 20 December, rounded where Google rounds them. Search Console's 2025 data starts on 16 August, so those comparisons use the same dates in both years.
           </p>
         </div>
       </div>
@@ -195,7 +293,7 @@ const ROLES = [
     domain: "intoaec.ai",
     items: [
       "Run the IntoAEC website: new pages, technical SEO, speed and tracking",
-      "Part of a three-person team that brought 12,838 visits from Google search in 2026",
+      "Part of a three-person team that brought 12,838 visits from search engines in 2026, up from 6,172 in 2025",
       "Plan and manage Google Ads and Meta Ads, plus email campaigns in MailerLite and Freshsales",
       "Build automations that connect website forms, webinars, email and Slack",
       "Create campaigns for India, Malaysia, South Africa, Mexico and the USA",
