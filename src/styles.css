@@ -795,3 +795,37 @@ h2, h3 { text-wrap: balance; }
   .seam-handle, .seam-hint { top: 22%; }
   .hero-readout { top: 4.5rem; }
 }
+
+/* Website work uses open, staggered columns rather than cards. */
+.website-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--hairline);
+}
+.website-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+}
+@media (min-width: 48rem) {
+  .website-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(3rem, 6vw, 7rem);
+    row-gap: 5rem;
+  }
+  .website-grid > :nth-child(even) { margin-top: 8rem; }
+}
+.work-bullets { list-style: none; }
+.work-bullets > li { position: relative; padding-left: 1rem; }
+.work-bullets > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}

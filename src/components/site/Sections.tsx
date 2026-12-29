@@ -21,6 +21,18 @@ const COMPANY_WORK = [
     title: "Website speed audit",
     text: "A PageSpeed review of 116 pages, sorted by business priority so the team knew what to fix first.",
   },
+  {
+    title: "AI tools for the marketing team",
+    text: "Internal tools that draft newsletters, write the weekly analytics report and prepare social posts for each country's brand and language.",
+  },
+  {
+    title: "Webinar for Malaysia and Australia",
+    text: "Led the marketing for a live webinar on AI 2D takeoff, aimed at builders and estimators in both countries.",
+  },
+  {
+    title: "Analytics Claude can read",
+    text: "Set up a server that lets an AI assistant query Google marketing data directly, using the Model Context Protocol.",
+  },
 ];
 
 export function CompanyWork() {
@@ -31,8 +43,7 @@ export function CompanyWork() {
           Marketing work, with the engineering left in
         </h2>
         <p className="col-span-12 max-w-[34rem] lg:col-span-6">
-          At Siara Tech Solutions I work on IntoAEC, construction management software sold in
-          several countries.
+          At Siara Tech Solutions, the company behind <a className="link-u" href="https://intoaec.ai/" target="_blank" rel="noreferrer">IntoAEC</a>, I look after the website, campaigns and the tools that connect them.
         </p>
       </div>
       <ul className="mt-14 border-t border-hairline md:mt-20">
@@ -56,6 +67,8 @@ const MARKETING = [
   "Google Analytics and Microsoft Clarity",
   "Freshsales CRM",
   "Content in several markets",
+  "Local SEO",
+  "WhatsApp and webinar campaigns",
 ];
 const ENGINEERING = [
   "Kotlin and Jetpack Compose",
@@ -64,6 +77,8 @@ const ENGINEERING = [
   "WordPress and Elementor",
   "Make.com automation",
   "Testing and bug reporting",
+  "Umbraco and MSSQL",
+  "AI tools and MCP servers",
 ];
 
 function SkillColumn({
@@ -113,18 +128,46 @@ export function Skills() {
 const ROLES = [
   {
     title: "Product Marketing Engineer",
-    where: "Siara Tech Solutions, Jun 2025 to now",
-    text: "Runs the website, ads, analytics and CRM, and builds the automations that connect them.",
+    company: "Siara Tech Solutions (IntoAEC)",
+    dates: "Jun 2025 to now",
+    url: "https://intoaec.ai/",
+    domain: "intoaec.ai",
+    items: [
+      "Run the IntoAEC website: new pages, technical SEO, speed and tracking",
+      "Plan and manage Google Ads and Meta Ads, plus email campaigns in MailerLite and Freshsales",
+      "Build automations that connect website forms, webinars, email and Slack",
+      "Create campaigns for India, Malaysia, South Africa, Mexico and the USA",
+      "Report on performance with Google Analytics, Search Console and Microsoft Clarity",
+    ],
   },
   {
     title: "Software Engineer",
-    where: "Lean Impeccable Technologies, Jun 2024 to May 2025",
-    text: "Built and supported client websites, fixed bugs and checked every release for regressions.",
+    company: "Lean Impeccable Technologies",
+    dates: "Jun 2024 to May 2025",
+    url: "https://leanimpeccable.com/",
+    domain: "leanimpeccable.com",
+    items: [
+      "Worked on the company's own website in WordPress and Elementor",
+      "Managed the StorageDefender website, also in WordPress and Elementor",
+      "Supported in-house and client websites on .NET, Umbraco, WordPress and MSSQL",
+      "Traced and fixed bugs with the development team, and checked each release so nothing already working broke",
+    ],
   },
   {
     title: "Software Developer Trainee",
-    where: "CaddyCode Solutions, Jan 2023 to Jun 2023",
-    text: "Learned to ship inside a team, with clear written reports of problems and fixes.",
+    company: "CaddyCode Solutions",
+    dates: "Jan 2023 to Jun 2023",
+    items: [
+      "Learned to ship inside a team with defined delivery steps",
+      "Wrote clear reports of technical problems and proposed fixes",
+    ],
+  },
+  {
+    title: "Freelance web developer",
+    company: "Buckeye Property Cleanup, Ohio",
+    url: "https://buckeyepropertycleanup.com/",
+    domain: "buckeyepropertycleanup.com",
+    items: ["Built the site and wrote page titles, descriptions and copy for every service"],
   },
 ];
 
@@ -133,6 +176,7 @@ const EDUCATION = [
   { title: "Cybersecurity and Networking", where: "TechVisionAI, 2023" },
   { title: "Full Stack Java", where: "Silicon Software Services, 2021" },
   { title: "Arduino Robotics", where: "Ashtrix Robotics, 2021" },
+  { title: "Ethical Hacking workshops", where: "IIT Madras and IIT Hyderabad, 2019" },
 ];
 
 export function Experience() {
@@ -147,17 +191,23 @@ export function Experience() {
           <h2 id="experience-title" className={h2}>
             Experience
           </h2>
-          <ol className="mt-12 border-t border-hairline md:mt-16">
+          <ul className="mt-12 border-t border-hairline md:mt-16">
             {ROLES.map((role) => (
               <li key={role.title} className="border-b border-hairline py-8 md:py-10">
                 <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold leading-[1.05] tracking-[-0.015em]">
                   {role.title}
                 </h3>
-                <p className="mt-3 font-semibold">{role.where}</p>
-                <p className="mt-2 max-w-[34rem]">{role.text}</p>
+                <p className="mt-3 font-semibold">
+                  {role.company}
+                  {role.url && <> <a className="link-u [overflow-wrap:anywhere]" href={role.url} target="_blank" rel="noreferrer">{role.domain}</a></>}
+                </p>
+                {role.dates && <p className="mt-1 text-base">{role.dates}</p>}
+                <ul className="work-bullets mt-5 max-w-[38rem] space-y-3">
+                  {role.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
 
         <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:pt-4">
@@ -171,9 +221,31 @@ export function Experience() {
                 <p>{item.where}</p>
               </li>
             ))}
+          </ul>
+          <h2 className="mt-10 font-display text-2xl font-bold leading-tight tracking-[-0.015em]">Student projects</h2>
+          <ul className="mt-8 border-t border-hairline text-base">
+            <li className="border-b border-hairline py-4">
+              <p className="font-semibold">Web phishing detection</p>
+              <p>Machine learning that spots malicious websites, guided by IBM, 2022.</p>
+              <a className="link-u mt-3 inline-block font-semibold" href="https://github.com/musharrafdudekula/IBM-project" target="_blank" rel="noreferrer">Read the code</a>
+            </li>
+            <li className="border-b border-hairline py-4">
+              <p className="font-semibold">Cyberbullying detection</p>
+              <p>A logistic regression model for social media text, 2023</p>
+            </li>
+            <li className="border-b border-hairline py-4">
+              <p className="font-semibold">Chatbot</p>
+              <p>A neural network trained on human conversations, 2022</p>
+            </li>
+          </ul>
+          <ul className="mt-8 border-t border-hairline text-base">
             <li className="border-b border-hairline py-4">
               <p className="font-semibold">Languages</p>
               <p>English, Telugu, Hindi, Tamil</p>
+            </li>
+            <li className="border-b border-hairline py-4">
+              <p className="font-semibold">Hockey</p>
+              <p>Second place, national-level tournament at VIT, 2020</p>
             </li>
           </ul>
         </div>

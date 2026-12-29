@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Hero } from "@/components/site/Hero";
 import { Work } from "@/components/site/Work";
+import { Websites } from "@/components/site/Websites";
 import { CompanyWork, Contact, Experience, Skills } from "@/components/site/Sections";
 
 const SITE_URL = "https://musharraf-dudekula.vercel.app";
@@ -63,6 +64,7 @@ function Index() {
       <Hero />
       <main id="main" tabIndex={-1} className="outline-hidden">
         <Work />
+        <Websites />
         <CompanyWork />
         <Skills />
         <Experience />

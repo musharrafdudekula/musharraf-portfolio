@@ -88,7 +88,10 @@ function HeroLayout({ variant }: { variant: Variant }) {
         <Spec build={build} label="nav">
           <NavTag className="hero-links" {...(build ? {} : { "aria-label": "Primary" })}>
             <a href="#work" data-k="nav-work" {...tab}>
-              Work
+              Apps
+            </a>
+            <a href="#websites" data-k="nav-websites" {...tab}>
+              Websites
             </a>
             <a href="#experience" data-k="nav-experience" {...tab}>
               Experience

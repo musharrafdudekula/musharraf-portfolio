@@ -13,10 +13,11 @@ The same variable drives the width axis of the variable font, and the name is re
 ## Sections
 
 - Hero with the draggable seam
-- Work: Fluidica (pick an album cover and the whole band takes its colours) and Closet Stylist
+- Apps: Fluidica (pick an album cover and the whole band takes its colours) and Closet Stylist
+- Websites built and maintained: IntoAEC, MAEC, Buckeye Property Cleanup, Lean Impeccable Technologies, StorageDefender and ShopUSA India
 - Marketing work at Siara Tech Solutions on IntoAEC
 - Skills, split into marketing and engineering
-- Experience, education and certificates
+- Experience, education, certificates and student projects
 - Contact
 
 ## Tech stack
