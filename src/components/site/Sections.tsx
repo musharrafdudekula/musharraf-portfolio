@@ -27,7 +27,7 @@ const COMPANY_WORK = [
   },
   {
     title: "Webinar for Malaysia and Australia",
-    text: "Led the marketing for a live webinar on AI 2D takeoff, aimed at builders and estimators in both countries.",
+    text: "Led the marketing for a webinar on AI 2D takeoff, aimed at construction teams in both countries.",
   },
   {
     title: "Analytics Claude can read",
@@ -147,7 +147,7 @@ const ROLES = [
     url: "https://leanimpeccable.com/",
     domain: "leanimpeccable.com",
     items: [
-      "Worked on the company's own website in WordPress and Elementor",
+      "Created the company's own website in WordPress and Elementor",
       "Managed the StorageDefender website, also in WordPress and Elementor",
       "Supported in-house and client websites on .NET, Umbraco, WordPress and MSSQL",
       "Traced and fixed bugs with the development team, and checked each release so nothing already working broke",
@@ -163,7 +163,7 @@ const ROLES = [
     ],
   },
   {
-    title: "Freelance web developer",
+    title: "Web developer, client project",
     company: "Buckeye Property Cleanup, Ohio",
     url: "https://buckeyepropertycleanup.com/",
     domain: "buckeyepropertycleanup.com",

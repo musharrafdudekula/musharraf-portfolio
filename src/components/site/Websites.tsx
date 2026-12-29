@@ -43,7 +43,7 @@ const WEBSITES: Website[] = [
     name: "Lean Impeccable Technologies",
     url: "https://leanimpeccable.com/",
     domain: "leanimpeccable.com",
-    text: "The company's own website, which I worked on as a software engineer there.",
+    text: "The company's own website, which I created while working there as a software engineer.",
     built: "WordPress, Elementor",
   },
   {
@@ -91,7 +91,7 @@ export function Websites() {
     <section id="websites" className="wrap pt-28 md:pt-48" aria-labelledby="websites-title">
       <div className="grid-12 gap-y-8">
         <h2 id="websites-title" className="display col-span-12 text-[clamp(2.5rem,5.4vw,4.75rem)] lg:col-span-10">Websites I've built and looked after</h2>
-        <p className="col-span-12 max-w-[38rem] lg:col-span-6">From a construction software company with sites in two languages to a family cleanup business in Ohio.</p>
+        <p className="col-span-12 max-w-[38rem] lg:col-span-6">From construction software in two languages to a veteran-owned cleanup business in Ohio.</p>
       </div>
       {featured && (
         <article className="grid-12 mt-14 gap-y-8 md:mt-20">
