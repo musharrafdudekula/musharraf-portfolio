@@ -35,6 +35,33 @@ const COMPANY_WORK = [
   },
 ];
 
+const RESULTS = [
+  {
+    figure: "952,000",
+    text: "times IntoAEC appeared in Google Search results",
+  },
+  {
+    figure: "7,200",
+    text: "clicks from those results, with 5,493 of them from the nine countries we were targeting",
+  },
+  {
+    figure: "12,838",
+    text: "visits from Google search recorded in Google Analytics, and 84% of them engaged with the site",
+  },
+  {
+    figure: "802",
+    text: "clicks from Google's AI answers since tracking began in May, from about 76,200 appearances",
+  },
+  {
+    figure: "224",
+    text: "visits from AI assistants, 160 of them from ChatGPT",
+  },
+  {
+    figure: "9.6%",
+    text: "click rate in Google's AI answers for MAEC's page on AI quantification",
+  },
+];
+
 export function CompanyWork() {
   return (
     <section className="wrap pt-28 md:pt-48" aria-labelledby="company-title">
@@ -56,6 +83,40 @@ export function CompanyWork() {
           </li>
         ))}
       </ul>
+
+      <div className="mt-24 md:mt-36" aria-labelledby="results-title">
+        <div className="grid-12 gap-y-6">
+          <h3
+            id="results-title"
+            className="display col-span-12 text-[clamp(2.25rem,4.4vw,3.75rem)] lg:col-span-10"
+          >
+            What it added up to in 2026
+          </h3>
+          <p className="col-span-12 max-w-[34rem] lg:col-span-6">
+            Results for IntoAEC and MAEC from our marketing team of three.
+          </p>
+        </div>
+        <ul className="mt-12 border-t border-hairline md:mt-16">
+          {RESULTS.map((result) => (
+            <li
+              key={result.figure}
+              className="grid-12 gap-y-4 border-b border-hairline py-10 md:py-14"
+            >
+              <span className="display col-span-12 text-[clamp(2.75rem,6vw,5.5rem)] tabular-nums text-ink md:col-span-5">
+                {result.figure}
+              </span>{" "}
+              <span className="col-span-12 max-w-[34rem] md:col-span-6 md:col-start-7 md:self-center">
+                {result.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="grid-12">
+          <p className="col-span-12 mt-6 max-w-[38rem] text-base md:col-span-6 md:col-start-7">
+            Google Search Console and Google Analytics, 1 January to 20 December 2026. Search Console figures are rounded where Google rounds them.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -134,6 +195,7 @@ const ROLES = [
     domain: "intoaec.ai",
     items: [
       "Run the IntoAEC website: new pages, technical SEO, speed and tracking",
+      "Part of a three-person team that brought 12,838 visits from Google search in 2026",
       "Plan and manage Google Ads and Meta Ads, plus email campaigns in MailerLite and Freshsales",
       "Build automations that connect website forms, webinars, email and Slack",
       "Create campaigns for India, Malaysia, South Africa, Mexico and the USA",

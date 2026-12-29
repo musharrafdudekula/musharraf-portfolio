@@ -15,7 +15,7 @@ The same variable drives the width axis of the variable font, and the name is re
 - Hero with the draggable seam
 - Apps: Fluidica (pick an album cover and the whole band takes its colours) and Closet Stylist
 - Websites built and maintained: IntoAEC, MAEC, Buckeye Property Cleanup, Lean Impeccable Technologies, StorageDefender and ShopUSA India
-- Marketing work at Siara Tech Solutions on IntoAEC
+- Marketing work at Siara Tech Solutions on IntoAEC, including the 2026 results
 - Skills, split into marketing and engineering
 - Experience, education, certificates and student projects
 - Contact
