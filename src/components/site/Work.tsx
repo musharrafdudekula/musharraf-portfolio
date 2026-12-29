@@ -132,7 +132,7 @@ function Fluidica() {
         </div>
 
         <div className="col-span-12 -mb-20 flex items-start justify-between sm:-mb-28 lg:col-span-7 lg:-mb-36 lg:self-end">
-          <div className="mt-[12%] w-[31.5%] max-w-[17rem]">
+          <div className="mt-[12%] w-[31.5%] max-w-[380px]">
             <img
               className="phone phone-fluidica"
               src={fluidicaHome}
@@ -143,7 +143,7 @@ function Fluidica() {
               alt="Fluidica home screen with playlists, an instant mix and recently played albums"
             />
           </div>
-          <div className="w-[31.5%] max-w-[17rem]">
+          <div className="w-[31.5%] max-w-[380px]">
             <img
               className="phone phone-fluidica"
               src={fluidicaNow}
@@ -154,7 +154,7 @@ function Fluidica() {
               alt="Fluidica now playing screen, tinted violet to match the album cover"
             />
           </div>
-          <div className="mt-[24%] w-[31.5%] max-w-[17rem]">
+          <div className="mt-[24%] w-[31.5%] max-w-[380px]">
             <img
               className="phone phone-fluidica"
               src={fluidicaEq}
@@ -174,12 +174,12 @@ function Fluidica() {
 function ClosetStylist() {
   return (
     <section
-      className="grid pt-40 sm:pt-52 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pt-64"
+      className="wrap grid-12 pt-40 sm:pt-52 lg:pt-64"
       aria-labelledby="closet-title"
     >
-      <div className="order-2 mt-24 bg-mist px-4 sm:px-8 lg:order-1 lg:mt-0 lg:px-12">
-        <div className="mx-auto flex max-w-[46rem] items-start justify-between gap-[4%]">
-          <div className="-mt-12 mb-16 w-[31%] max-w-[236px] lg:-mt-20">
+      <div className="closet-phones order-2 col-span-12 mt-24 lg:order-1 lg:col-span-7 lg:mt-0">
+        <div className="flex items-start justify-between gap-[4%]">
+          <div className="-mt-12 mb-16 w-[31%] max-w-[280px] lg:-mt-20">
             <img
               className="phone phone-closet"
               src={closetToday}
@@ -190,7 +190,7 @@ function ClosetStylist() {
               alt="Closet Stylist Today screen asking for the occasion and the weather"
             />
           </div>
-          <div className="mb-6 mt-10 w-[31%] max-w-[236px] lg:mt-16">
+          <div className="mb-6 mt-10 w-[31%] max-w-[280px] lg:mt-16">
             <img
               className="phone phone-closet"
               src={closetWardrobe}
@@ -201,7 +201,7 @@ function ClosetStylist() {
               alt="Closet Stylist Wardrobe screen with a grid of cut-out clothing items"
             />
           </div>
-          <div className="-mb-12 mt-24 w-[31%] max-w-[236px] lg:-mb-20 lg:mt-40">
+          <div className="-mb-12 mt-24 w-[31%] max-w-[280px] lg:-mb-20 lg:mt-40">
             <img
               className="phone phone-closet"
               src={closetOutfits}
@@ -215,7 +215,7 @@ function ClosetStylist() {
         </div>
       </div>
 
-      <div className="order-1 px-4 sm:px-8 lg:order-2 lg:self-end lg:pb-6 lg:pl-14 lg:pr-12">
+      <div className="order-1 col-span-12 lg:order-2 lg:col-span-5 lg:self-end lg:pb-6">
         <h3
           id="closet-title"
           className="display text-[clamp(2.75rem,6.4vw,5.25rem)] [font-stretch:86%]"
@@ -263,7 +263,7 @@ export function Work() {
       <div className="wrap grid-12 pb-14 pt-24 md:pb-20 md:pt-36">
         <h2
           id="work-title"
-          className="display col-span-12 max-w-[13ch] text-[clamp(2.5rem,6.2vw,5.5rem)] lg:col-span-10"
+          className="display col-span-12 text-[clamp(2.5rem,6.2vw,5.5rem)] lg:col-span-10"
         >
           Two apps I designed, built and shipped
         </h2>

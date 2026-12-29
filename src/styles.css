@@ -132,15 +132,9 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 90rem;
+  max-width: 1760px;
   margin-inline: auto;
-  padding-inline: 1rem;
-  @media (min-width: 40rem) {
-    padding-inline: 2rem;
-  }
-  @media (min-width: 64rem) {
-    padding-inline: 3rem;
-  }
+  padding-inline: clamp(20px, 3.2vw, 64px);
 }
 
 @utility grid-12 {
@@ -158,6 +152,7 @@
   font-stretch: 104%;
   line-height: 0.92;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 @utility link-u {
@@ -211,7 +206,7 @@
   position: relative;
   display: grid;
   overflow: hidden;
-  min-height: clamp(38rem, 100svh, 54rem);
+  min-height: 620px;
   isolation: isolate;
 }
 
@@ -245,6 +240,12 @@
   padding-bottom: 1.5rem;
 }
 @media (min-width: 48rem) {
+  .hero {
+    height: 100svh;
+  }
+  .hero-layer {
+    min-height: 0;
+  }
   .hero-inner {
     padding-top: 1.5rem;
     padding-bottom: 2.25rem;
@@ -305,7 +306,9 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 1.5rem;
     align-items: end;
-    padding-bottom: 4.5rem;
+    min-height: 0;
+    padding-top: clamp(3rem, 10svh, 7rem);
+    padding-bottom: clamp(3.25rem, 6svh, 4.5rem);
   }
   .hero-mid > :first-child {
     grid-column: 1 / span 7;
@@ -379,6 +382,7 @@
   display: flex;
   align-items: flex-end;
   height: var(--name-h, auto);
+  flex-shrink: 0;
 }
 .hero-name {
   font-family: var(--font-display);
@@ -471,6 +475,10 @@
   left: -6px;
   bottom: calc(100% + 9px);
   pointer-events: none;
+}
+.hero-nav .spec-label {
+  top: calc(100% + 9px);
+  bottom: auto;
 }
 .spec-label i {
   font-style: normal;
@@ -749,4 +757,41 @@ input:focus-visible + .cover-swatch {
 }
 .phone-closet {
   border-radius: 12.7% / 5.98%;
+}
+
+/* Both coloured skill halves share the page grid, including its outer gutters. */
+.skills-band {
+  position: relative;
+  isolation: isolate;
+}
+.skills-band::before,
+.skills-band::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  z-index: -1;
+}
+.skills-band::before { left: 0; background: var(--marigold); }
+.skills-band::after { right: 0; background: var(--cobalt); }
+.skill-column { min-width: 0; }
+.skill-column:first-child { padding-right: clamp(12px, 1.6vw, 24px); }
+.skill-column:last-child {
+  border-left: 2px solid var(--paper);
+  padding-left: clamp(12px, 1.6vw, 24px);
+}
+.closet-phones { position: relative; isolation: isolate; }
+.closet-phones::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: calc(-1 * max(clamp(20px, 3.2vw, 64px), (100vw - 1760px) / 2 + clamp(20px, 3.2vw, 64px)));
+  background: var(--mist);
+  z-index: -1;
+}
+h2, h3 { text-wrap: balance; }
+
+@media (max-width: 47.999rem) {
+  .seam-handle, .seam-hint { top: 22%; }
+  .hero-readout { top: 4.5rem; }
 }

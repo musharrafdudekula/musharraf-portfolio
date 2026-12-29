@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "musharrafdudekula@gmail.com";
 
-const h2 = "display text-[clamp(2.5rem,6.2vw,5.5rem)]";
+const h2 = "display text-[clamp(2.5rem,5.4vw,4.75rem)]";
 
 const COMPANY_WORK = [
   {
@@ -27,7 +27,7 @@ export function CompanyWork() {
   return (
     <section className="wrap pt-28 md:pt-48" aria-labelledby="company-title">
       <div className="grid-12 gap-y-8">
-        <h2 id="company-title" className={`${h2} col-span-12 max-w-[14ch] lg:col-span-8`}>
+        <h2 id="company-title" className={`${h2} col-span-12 lg:col-span-10`}>
           Marketing work, with the engineering left in
         </h2>
         <p className="col-span-12 max-w-[34rem] lg:col-span-6">
@@ -76,7 +76,7 @@ function SkillColumn({
   className: string;
 }) {
   return (
-    <div className={`px-4 py-12 sm:px-8 md:py-20 lg:px-12 ${className}`}>
+    <div className={`skill-column py-12 md:py-20 ${className}`}>
       <h3 className="display text-[clamp(1.375rem,4.4vw,3.5rem)]">{title}</h3>
       <ul className="mt-8 md:mt-12">
         {items.map((item) => (
@@ -96,17 +96,15 @@ export function Skills() {
   return (
     <section className="pt-28 md:pt-48" aria-labelledby="skills-title">
       <div className="wrap">
-        <h2 id="skills-title" className={`${h2} max-w-[12ch]`}>
+        <h2 id="skills-title" className={`${h2} max-w-[83.333%]`}>
           What I bring to a team
         </h2>
       </div>
-      <div className="mt-14 grid grid-cols-2 md:mt-20">
-        <SkillColumn
-          title="Marketing"
-          items={MARKETING}
-          className="border-r-2 border-paper bg-marigold text-ink"
-        />
-        <SkillColumn title="Engineering" items={ENGINEERING} className="bg-cobalt text-paper" />
+      <div className="skills-band mt-14 md:mt-20">
+        <div className="wrap grid grid-cols-2">
+          <SkillColumn title="Marketing" items={MARKETING} className="text-ink" />
+          <SkillColumn title="Engineering" items={ENGINEERING} className="text-paper" />
+        </div>
       </div>
     </section>
   );
@@ -217,7 +215,7 @@ export function Contact() {
       <div className="wrap">
         <h2
           id="contact-title"
-          className="display max-w-[11ch] text-[clamp(3rem,10.5vw,10.5rem)] leading-[0.86] [font-stretch:112%]"
+          className="display max-w-[20ch] text-[clamp(3rem,8.5vw,8.5rem)] leading-[0.86] [font-stretch:112%]"
         >
           Need someone who can write it and ship it?
         </h2>
