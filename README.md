@@ -1,6 +1,7 @@
 # Musharraf Dudekula, product marketing engineer
 
-Live site: https://musharraf-dudekula.lovable.app
+Live site: https://musharraf-dudekula.vercel.app
+Hosted on Vercel, deployed from the main branch.
 A one-page personal portfolio for Musharraf Dudekula, a product marketing engineer in India who markets software and also builds it.
 
 ## The seam

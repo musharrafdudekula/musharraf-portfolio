@@ -4,7 +4,7 @@ import { Hero } from "@/components/site/Hero";
 import { Work } from "@/components/site/Work";
 import { CompanyWork, Contact, Experience, Skills } from "@/components/site/Sections";
 
-const SITE_URL = "https://musharraf-dudekula.lovable.app";
+const SITE_URL = "https://musharraf-dudekula.vercel.app";
 const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
 
 const TITLE = "Musharraf Dudekula, product marketing engineer";
