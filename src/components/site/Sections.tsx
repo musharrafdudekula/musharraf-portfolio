@@ -490,10 +490,6 @@ export function Contact() {
             </a>
           </li>
         </ul>
-
-        <p className="mt-8 text-paper/80">
-          Musharraf Dudekula, also written Dudekula Musharraf, Musharraf D. or D. Musharraf.
-        </p>
       </div>
     </section>
   );
