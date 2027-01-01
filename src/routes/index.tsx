@@ -12,19 +12,59 @@ const TITLE = "Musharraf Dudekula, product marketing engineer";
 const DESCRIPTION =
   "Musharraf Dudekula is a product marketing engineer in India who markets software and builds it: websites, campaigns, automation and two Android apps.";
 
-const PERSON = {
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Musharraf Dudekula",
-  url: SITE_URL,
-  jobTitle: "Product Marketing Engineer",
-  email: "mailto:musharrafdudekula@gmail.com",
-  worksFor: { "@type": "Organization", name: "Siara Tech Solutions" },
-  address: { "@type": "PostalAddress", addressCountry: "IN" },
-  knowsLanguage: ["English", "Telugu", "Hindi", "Tamil"],
-  sameAs: [
-    "https://www.linkedin.com/in/musharraf-dudekula/",
-    "https://github.com/musharrafdudekula",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: `${SITE_URL}/`,
+      name: "Musharraf Dudekula",
+      inLanguage: "en",
+      publisher: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: `${SITE_URL}/`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: "Musharraf Dudekula",
+        alternateName: "musharrafdudekula",
+        description: DESCRIPTION,
+        url: `${SITE_URL}/`,
+        jobTitle: "Product Marketing Engineer",
+        email: "mailto:musharrafdudekula@gmail.com",
+        worksFor: {
+          "@type": "Organization",
+          name: "Siara Tech Solutions",
+          url: "https://intoaec.ai/",
+        },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "S.A. Engineering College" },
+        address: { "@type": "PostalAddress", addressCountry: "IN" },
+        knowsLanguage: ["English", "Telugu", "Hindi", "Tamil"],
+        knowsAbout: [
+          "Product marketing",
+          "Technical SEO",
+          "Marketing automation",
+          "Android development",
+          "Kotlin",
+        ],
+        sameAs: [
+          "https://www.linkedin.com/in/musharraf-dudekula/",
+          "https://github.com/musharrafdudekula",
+          "https://orcid.org/0009-0009-0352-7266",
+        ],
+      },
+    },
   ],
 };
 
@@ -50,7 +90,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(PERSON) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(STRUCTURED_DATA) }],
   }),
   component: Index,
 });
